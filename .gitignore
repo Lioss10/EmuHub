@@ -1,0 +1,9 @@
+# Runtime-generated directories
+downloads/
+cache/
+venv/
+__pycache__/
+*.pyc
+
+# Personal settings (contains API keys)
+settings.json
