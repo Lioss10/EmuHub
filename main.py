@@ -26,21 +26,134 @@ CONFIG_FILE = Path(__file__).resolve().parent / "settings.json"
 HOME_URL    = "https://romsfun.com"
 
 CONSOLES = {
+    # ── Nintendo handhelds ────────────────────────────────────────────────────
+    "GB": {
+        "label": "Game Boy",
+        "exe":   BASE / "GBA" / "mGBA.exe",
+        "dirs":  [BASE / "roms" / "GB", BASE / "GBA" / "Games"],
+        "exts":  {".gb", ".gbc", ".dmg", ".sgb"},
+        "color": "#4a4a4a",
+        "badge": "#757575",
+        "icon":  "GB",
+    },
     "GBA": {
         "label": "Game Boy Advance",
         "exe":   BASE / "GBA" / "mGBA.exe",
         "dirs":  [BASE / "roms" / "GBA", BASE / "GBA" / "Games",
                   BASE / "Dolphin" / "Iso"],
-        "exts":  {".gba", ".gbc", ".gb", ".agb"},
+        "exts":  {".gba", ".agb"},
         "color": "#6a0404",
         "badge": "#c0392b",
         "icon":  "GBA",
     },
+    "NDS": {
+        "label": "Nintendo DS",
+        "exe":   BASE / "melonDS" / "melonDS.exe",
+        "dirs":  [BASE / "melonDS" / "roms", BASE / "roms" / "NDS"],
+        "exts":  {".nds", ".dsi", ".ids"},
+        "color": "#8b2500",
+        "badge": "#bf360c",
+        "icon":  "NDS",
+    },
+    "3DS": {
+        "label": "Nintendo 3DS",
+        "exe":   BASE / "Lime3DS" / "lime3ds-room.exe",
+        "dirs":  [BASE / "Lime3DS" / "roms", BASE / "Citra" / "roms",
+                  BASE / "roms" / "3DS"],
+        "exts":  {".3ds", ".cia", ".cxi", ".app", ".3dsx"},
+        "color": "#880e4f",
+        "badge": "#c2185b",
+        "icon":  "3DS",
+    },
+    "PSP": {
+        "label": "PlayStation Portable",
+        "exe":   BASE / "PPSSPP" / "PPSSPPWindows64.exe",
+        "dirs":  [BASE / "PPSSPP" / "PSP" / "GAME", BASE / "roms" / "PSP"],
+        "exts":  {".iso", ".cso", ".pbp"},
+        "color": "#004d7a",
+        "badge": "#0277bd",
+        "icon":  "PSP",
+    },
+    "VITA": {
+        "label": "PlayStation Vita",
+        "exe":   BASE / "Vita3K" / "Vita3K.exe",
+        "dirs":  [BASE / "Vita3K" / "ux0" / "app", BASE / "roms" / "Vita"],
+        "exts":  {".vpk", ".pkg"},
+        "color": "#003087",
+        "badge": "#0d47a1",
+        "icon":  "VITA",
+    },
+    # ── Nintendo home consoles ────────────────────────────────────────────────
+    "NES": {
+        "label": "Nintendo (NES)",
+        "exe":   BASE / "Mesen" / "Mesen.exe",
+        "dirs":  [BASE / "Mesen" / "roms", BASE / "roms" / "NES"],
+        "exts":  {".nes", ".fds", ".unf", ".unif"},
+        "color": "#8b2500",
+        "badge": "#d84315",
+        "icon":  "NES",
+    },
+    "SNES": {
+        "label": "Super Nintendo",
+        "exe":   BASE / "Snes9x" / "snes9x-x64.exe",
+        "dirs":  [BASE / "Snes9x" / "roms", BASE / "roms" / "SNES"],
+        "exts":  {".sfc", ".smc", ".fig", ".bs", ".st"},
+        "color": "#6a1b9a",
+        "badge": "#8e24aa",
+        "icon":  "SNES",
+    },
+    "N64": {
+        "label": "Nintendo 64",
+        "exe":   BASE / "Gopher64" / "gopher64-windows-x86_64.exe",
+        "dirs":  [BASE / "roms" / "N64", BASE / "Gopher64" / "games"],
+        "exts":  {".z64", ".n64", ".v64"},
+        "color": "#1a4a1a",
+        "badge": "#4caf50",
+        "icon":  "N64",
+    },
+    "GCN": {
+        "label": "GameCube",
+        "exe":   BASE / "Dolphin" / "Dolphin.exe",
+        "dirs":  [BASE / "roms" / "GC", BASE / "roms" / "ngc",
+                  BASE / "Dolphin" / "Iso"],
+        "exts":  {".iso", ".gcm", ".rvz", ".wbfs", ".gcz"},
+        "color": "#3d006e",
+        "badge": "#7e57c2",
+        "icon":  "GCN",
+    },
+    "WII": {
+        "label": "Nintendo Wii",
+        "exe":   BASE / "Dolphin" / "Dolphin.exe",
+        "dirs":  [BASE / "Dolphin" / "Iso"],
+        "exts":  {".iso", ".wbfs", ".rvz", ".wad"},
+        "color": "#3d006e",
+        "badge": "#ab47bc",
+        "icon":  "WII",
+    },
+    "WIIU": {
+        "label": "Wii U",
+        "exe":   BASE / "Cemu" / "Cemu.exe",
+        "dirs":  [BASE / "Cemu" / "mlc01", BASE / "roms" / "WiiU"],
+        "exts":  {".wud", ".wux", ".wua", ".iso", ".rpx"},
+        "color": "#2662a9",
+        "badge": "#1976d2",
+        "icon":  "WIIU",
+    },
+    "NSW": {
+        "label": "Nintendo Switch",
+        "exe":   BASE / "Ryujinx" / "Ryujinx.exe",
+        "dirs":  [BASE / "Ryujinx" / "games", BASE / "roms" / "Switch"],
+        "exts":  {".nsp", ".xci", ".nca"},
+        "color": "#e60012",
+        "badge": "#f44336",
+        "icon":  "NSW",
+    },
+    # ── PlayStation ───────────────────────────────────────────────────────────
     "PS1": {
         "label": "PlayStation",
         "exe":   BASE / "DuckStation" / "duckstation-qt-x64-ReleaseLTCG.exe",
         "dirs":  [BASE / "roms" / "PSX", BASE / "DuckStation" / "games"],
-        "exts":  {".bin", ".cue", ".img", ".iso", ".pbp", ".chd"},
+        "exts":  {".bin", ".cue", ".img", ".iso", ".chd"},
         "color": "#003870",
         "badge": "#2980b9",
         "icon":  "PS1",
@@ -63,32 +176,52 @@ CONSOLES = {
         "badge": "#0097a7",
         "icon":  "PS3",
     },
-    "GCN": {
-        "label": "GameCube",
-        "exe":   BASE / "Dolphin" / "Dolphin.exe",
-        "dirs":  [BASE / "roms" / "GC", BASE / "roms" / "ngc", BASE / "Dolphin" / "Iso"],
-        "exts":  {".iso", ".gcm", ".rvz", ".wbfs", ".gcz"},
-        "color": "#3d006e",
-        "badge": "#7e57c2",
-        "icon":  "GCN",
+    # ── Sega ─────────────────────────────────────────────────────────────────
+    "GEN": {
+        "label": "Sega Genesis",
+        "exe":   BASE / "Fusion" / "Fusion.exe",
+        "dirs":  [BASE / "Fusion" / "roms", BASE / "roms" / "Genesis"],
+        "exts":  {".md", ".smd", ".gen", ".bin", ".32x"},
+        "color": "#1a237e",
+        "badge": "#3949ab",
+        "icon":  "GEN",
     },
-    "WII": {
-        "label": "Nintendo Wii",
-        "exe":   BASE / "Dolphin" / "Dolphin.exe",
-        "dirs":  [BASE / "Dolphin" / "Iso"],
-        "exts":  {".iso", ".wbfs", ".rvz", ".wad"},
-        "color": "#3d006e",
-        "badge": "#ab47bc",
-        "icon":  "WII",
+    "SAT": {
+        "label": "Sega Saturn",
+        "exe":   BASE / "Mednafen" / "mednafen.exe",
+        "dirs":  [BASE / "Mednafen" / "roms", BASE / "roms" / "Saturn"],
+        "exts":  {".cue", ".iso", ".chd", ".mds", ".ccd"},
+        "color": "#37474f",
+        "badge": "#546e7a",
+        "icon":  "SAT",
     },
-    "N64": {
-        "label": "Nintendo 64",
-        "exe":   BASE / "Gopher64" / "gopher64-windows-x86_64.exe",
-        "dirs":  [BASE / "roms" / "N64", BASE / "Gopher64" / "games"],
-        "exts":  {".z64", ".n64", ".v64", ".zip"},
-        "color": "#1a4a1a",
-        "badge": "#4caf50",
-        "icon":  "N64",
+    "DC": {
+        "label": "Dreamcast",
+        "exe":   BASE / "Flycast" / "flycast.exe",
+        "dirs":  [BASE / "Flycast" / "roms", BASE / "roms" / "DC"],
+        "exts":  {".gdi", ".cdi", ".chd", ".iso"},
+        "color": "#b71c1c",
+        "badge": "#ef5350",
+        "icon":  "DC",
+    },
+    # ── Xbox ──────────────────────────────────────────────────────────────────
+    "XBOX": {
+        "label": "Xbox",
+        "exe":   BASE / "xemu" / "xemu.exe",
+        "dirs":  [BASE / "xemu" / "roms", BASE / "roms" / "Xbox"],
+        "exts":  {".iso", ".xbe"},
+        "color": "#1b5e20",
+        "badge": "#2e7d32",
+        "icon":  "XBOX",
+    },
+    "X360": {
+        "label": "Xbox 360",
+        "exe":   BASE / "Xenia" / "xenia.exe",
+        "dirs":  [BASE / "Xenia" / "roms", BASE / "roms" / "X360"],
+        "exts":  {".iso", ".xex"},
+        "color": "#1b5e20",
+        "badge": "#388e3c",
+        "icon":  "X360",
     },
 }
 
@@ -322,12 +455,32 @@ def primary_dir(cid: str) -> Path:
 
 # Extensions that unambiguously belong to one console
 _UNAMBIGUOUS: Dict[str, str] = {
-    ".gba": "GBA", ".gbc": "GBA", ".gb": "GBA", ".agb": "GBA",
+    # Game Boy family
+    ".gb": "GB", ".gbc": "GB", ".dmg": "GB", ".sgb": "GB",
+    ".gba": "GBA", ".agb": "GBA",
+    # Nintendo DS / 3DS
+    ".nds": "NDS", ".dsi": "NDS",
+    ".3ds": "3DS", ".cia": "3DS", ".cxi": "3DS", ".3dsx": "3DS",
+    # Nintendo home
+    ".nes": "NES", ".fds": "NES",
+    ".sfc": "SNES", ".smc": "SNES", ".fig": "SNES",
     ".z64": "N64", ".n64": "N64", ".v64": "N64",
     ".gcm": "GCN", ".rvz": "GCN", ".gcz": "GCN",
-    ".pbp": "PS1", ".cue": "PS1",   # .cue only ever ships with PS1 bin/cue sets
-    ".pkg": "PS3", ".psn": "PS3",
     ".wad": "WII",
+    ".wud": "WIIU", ".wux": "WIIU", ".wua": "WIIU", ".rpx": "WIIU",
+    ".nsp": "NSW", ".xci": "NSW", ".nca": "NSW",
+    # PlayStation
+    ".cue": "PS1",
+    ".pkg": "PS3", ".psn": "PS3",
+    ".cso": "PSP",
+    ".vpk": "VITA",
+    # Sega
+    ".smd": "GEN", ".gen": "GEN", ".32x": "GEN",
+    ".mds": "SAT", ".ccd": "SAT",
+    ".gdi": "DC", ".cdi": "DC",
+    # Xbox
+    ".xbe": "XBOX",
+    ".xex": "X360",
 }
 
 # GameCube / Wii magic bytes at a fixed offset inside the ISO
@@ -336,13 +489,29 @@ _WII_MAGIC  = b"\x5d\x1c\x9e\xa3"   # offset 0x1C (different value)
 
 # Keyword patterns in filenames
 _NAME_HINTS = [
-    (re.compile(r"\bps2\b|playstation.?2", re.I), "PS2"),
-    (re.compile(r"\bps3\b|playstation.?3", re.I), "PS3"),
-    (re.compile(r"\bps1\b|psx\b|psone\b|playstation.?1", re.I), "PS1"),
-    (re.compile(r"\bgamecube\b|game.?cube\b|\bngc\b|\bgcn\b", re.I), "GCN"),
-    (re.compile(r"\bwii\b", re.I), "WII"),
-    (re.compile(r"\bn64\b|nintendo.?64", re.I), "N64"),
-    (re.compile(r"\bgba\b|game.?boy.?advance", re.I), "GBA"),
+    # More-specific patterns first to avoid false positives
+    (re.compile(r"\bps3\b|playstation.?3", re.I),                     "PS3"),
+    (re.compile(r"\bps2\b|playstation.?2", re.I),                     "PS2"),
+    (re.compile(r"\bps1\b|psx\b|psone\b|playstation.?1", re.I),       "PS1"),
+    (re.compile(r"\bpsp\b|playstation.?portable", re.I),              "PSP"),
+    (re.compile(r"\bvita\b|ps.?vita\b|psvita\b", re.I),               "VITA"),
+    (re.compile(r"\bwii.?u\b|wiiu\b", re.I),                          "WIIU"),
+    (re.compile(r"\bwii\b", re.I),                                     "WII"),
+    (re.compile(r"\bgamecube\b|game.?cube\b|\bngc\b|\bgcn\b", re.I),  "GCN"),
+    (re.compile(r"\bn64\b|nintendo.?64", re.I),                        "N64"),
+    (re.compile(r"\b3ds\b|nintendo.?3ds\b|2ds\b", re.I),              "3DS"),
+    (re.compile(r"\bnds\b|nintendo.?ds\b|\bds\b", re.I),              "NDS"),
+    (re.compile(r"\bgba\b|game.?boy.?advance", re.I),                  "GBA"),
+    (re.compile(r"\bgbc\b|game.?boy.?colou?r", re.I),                  "GB"),
+    (re.compile(r"\bgb\b|game.?boy", re.I),                            "GB"),
+    (re.compile(r"\bswitch\b|nintendo.?switch", re.I),                 "NSW"),
+    (re.compile(r"\bnes\b|famicom\b|nintendo.?entertainment", re.I),   "NES"),
+    (re.compile(r"\bsnes\b|super.?nintendo|super.?famicom", re.I),     "SNES"),
+    (re.compile(r"\bxbox.?360\b|x360\b", re.I),                       "X360"),
+    (re.compile(r"\bxbox\b", re.I),                                    "XBOX"),
+    (re.compile(r"\bdreamcast\b|\bdc\b", re.I),                        "DC"),
+    (re.compile(r"\bsaturn\b|sega.?saturn", re.I),                     "SAT"),
+    (re.compile(r"\bgenesis\b|mega.?drive\b|megadrive\b", re.I),       "GEN"),
 ]
 
 def _hint_from_name(name: str) -> Optional[str]:
@@ -815,17 +984,10 @@ class LibraryPage(QWidget):
         self._search_box.textChanged.connect(self._on_search_changed)
         v.addWidget(self._search_box)
 
-        prow = QHBoxLayout(); prow.setSpacing(8)
+        self._prow = QHBoxLayout(); self._prow.setSpacing(8)
         self._pills: Dict[str, QPushButton] = {}
-        for cid in ["ALL"] + list(CONSOLES.keys()):
-            lbl = "All Games" if cid == "ALL" else CONSOLES[cid]["label"]
-            btn = QPushButton(lbl); btn.setObjectName("pill")
-            btn.setProperty("on", "1" if cid == "ALL" else "0")
-            btn.clicked.connect(lambda _, c=cid: self._set_filter(c))
-            prow.addWidget(btn)
-            self._pills[cid] = btn
-        prow.addStretch()
-        v.addLayout(prow)
+        self._prow.addStretch()
+        v.addLayout(self._prow)
 
         self._scroll = QScrollArea()
         self._scroll.setWidgetResizable(True)
@@ -857,7 +1019,38 @@ class LibraryPage(QWidget):
 
     def _on_scan(self, games: list):
         self._games = games
+        self._rebuild_pills()
         self._rebuild_cards()
+
+    def _rebuild_pills(self):
+        # Clear existing pills (keep the trailing stretch)
+        while self._prow.count():
+            item = self._prow.takeAt(0)
+            w = item.widget()
+            if w:
+                w.setParent(None)
+                w.deleteLater()
+        self._pills = {}
+
+        # Consoles that actually have games, in CONSOLES order
+        order = list(CONSOLES.keys())
+        active_consoles = sorted(
+            {g["console"] for g in self._games if g["console"] in CONSOLES},
+            key=lambda c: order.index(c)
+        )
+
+        if self._filter not in ("ALL",) and self._filter not in active_consoles:
+            self._filter = "ALL"
+
+        for cid in ["ALL"] + active_consoles:
+            lbl = "All Games" if cid == "ALL" else CONSOLES[cid]["label"]
+            btn = QPushButton(lbl); btn.setObjectName("pill")
+            btn.setProperty("on", "1" if cid == self._filter else "0")
+            btn.clicked.connect(lambda _, c=cid: self._set_filter(c))
+            self._prow.addWidget(btn)
+            self._pills[cid] = btn
+
+        self._prow.addStretch()
 
     def _on_search_changed(self, text: str):
         self._search = text.strip().lower()
@@ -1120,11 +1313,10 @@ class ConsolePicker(QDialog):
         info.setStyleSheet("color:#8b949e;font-size:12px;")
         v.addWidget(info)
 
-        # Two rows of buttons — common ambiguous consoles first
-        AMBIGUOUS = ["PS1", "PS2", "PS3", "GCN", "WII", "N64", "GBA"]
+        # Grid of all supported consoles
         grid = QGridLayout(); grid.setSpacing(8)
-        for i, cid in enumerate(AMBIGUOUS):
-            btn = QPushButton(CONSOLES[cid]["label"])
+        for i, (cid, cfg) in enumerate(CONSOLES.items()):
+            btn = QPushButton(cfg["label"])
             btn.clicked.connect(lambda _, c=cid: self._pick(c))
             grid.addWidget(btn, i // 3, i % 3)
         v.addLayout(grid)

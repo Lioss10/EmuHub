@@ -9,7 +9,7 @@ Browse, download, extract, and launch games — all from one dark-themed GUI.
 
 - **Library** — grid view of all your ROMs, auto-scanned from configured folders
   - Search bar with live filtering
-  - Console filter pills (GBA, PS1, PS2, PS3, GameCube, Wii, N64)
+  - Console filter pills — only shown for systems that have games (no clutter)
   - S / M / L card size toggle (persists across sessions)
   - Full game titles with region and disc info (e.g. `Resident Evil Code Veronica X (Europe · Disc 1)`)
 - **Cover art** — generated title placeholders immediately; real box art loaded in background from local files or [SteamGridDB](https://www.steamgriddb.com/) (optional free API key)
@@ -25,13 +25,29 @@ Browse, download, extract, and launch games — all from one dark-themed GUI.
 
 | ID | Console | Emulator |
 |----|---------|----------|
+| GB | Game Boy / Game Boy Color | mGBA |
 | GBA | Game Boy Advance | mGBA |
-| PS1 | PlayStation 1 | DuckStation |
-| PS2 | PlayStation 2 | PCSX2 |
-| PS3 | PlayStation 3 | RPCS3 |
+| NDS | Nintendo DS | melonDS |
+| 3DS | Nintendo 3DS | Lime3DS / Citra |
+| NES | Nintendo (NES) | Mesen |
+| SNES | Super Nintendo | Snes9x |
+| N64 | Nintendo 64 | Gopher64 |
 | GCN | GameCube | Dolphin |
 | WII | Nintendo Wii | Dolphin |
-| N64 | Nintendo 64 | Project64 |
+| WIIU | Wii U | Cemu |
+| NSW | Nintendo Switch | Ryujinx |
+| PS1 | PlayStation | DuckStation |
+| PS2 | PlayStation 2 | PCSX2 |
+| PS3 | PlayStation 3 | RPCS3 |
+| PSP | PlayStation Portable | PPSSPP |
+| VITA | PlayStation Vita | Vita3K |
+| GEN | Sega Genesis / Mega Drive | Fusion |
+| SAT | Sega Saturn | Mednafen |
+| DC | Dreamcast | Flycast |
+| XBOX | Xbox | xemu |
+| X360 | Xbox 360 | Xenia |
+
+Console filter pills only appear for systems that have games — no clutter from consoles you haven't set up.
 
 ---
 
