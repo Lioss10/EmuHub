@@ -14,10 +14,15 @@ from typing import Optional, Dict, List
 # CONFIGURATION
 # ─────────────────────────────────────────────────────────────────────────────
 
-BASE        = Path(r"D:\emulators")
-DL_DIR      = BASE / "EmuHub" / "downloads"
-CACHE_DIR   = BASE / "EmuHub" / "cache"
-CONFIG_FILE = BASE / "EmuHub" / "settings.json"
+# BASE is the emulators root — the parent of the folder this script lives in.
+# If the tester puts EmuHub inside their emulators folder (e.g. C:\Emulators\EmuHub\)
+# everything resolves automatically.  The env-var override lets power users point
+# to a different root without editing the file.
+BASE        = Path(os.environ.get("EMUHUB_BASE",
+                   Path(__file__).resolve().parent.parent))
+DL_DIR      = Path(__file__).resolve().parent / "downloads"
+CACHE_DIR   = Path(__file__).resolve().parent / "cache"
+CONFIG_FILE = Path(__file__).resolve().parent / "settings.json"
 HOME_URL    = "https://romsfun.com"
 
 CONSOLES = {
